@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Are+You+Serious&display=swap" rel="stylesheet">
+    <title>1 INPUT 1 OUTPUT TEMPLATE</title>
+
+<style>
+
+    * {
+  cursor: url('https://cdn.cursors-4u.net/previews/adventure-time-jake-3-35d5b993-32.webp') 32 32, auto !important;
+}
+
+  body{
+    background-image: url("background.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Are You Serious';
+    align-items: center;
+  }
+
+  p {
+    font-size: 25px;
+    margin-top: 5px;
+  }
+   .Title{
+  text-align:center;
+  margin-top: 10px;
+  font-size: 40px;
+  font-family: 'Are You Serious';
+ }
+
+
+  .banner{
+    margin-top: 40px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+  }
+
+
+  .logo{
+    width: 150px;   
+    height: auto;
+  }
+
+
+  .gif{
+    width: 60px;    
+    height: auto;
+  }
+
+
+        #charInput {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;  
+    background-color: pink;
+    color: rgb(0, 0, 0);
+    border: 1px solid black
+    transition: 0.2s ease;
+ }
+
+ #charInput {
+    outline: none;
+}
+
+#charInput:focus {
+    box-shadow: 0 0 10px hotpink;
+}
+
+
+#submitButton {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;    
+    background-color: pink;
+    color: rgb(0, 0, 0);
+    border: solid;
+    border-radius: 1px;
+    font-family: 'Are You Serious';
+    font-size: larger;
+
+    cursor: pointer;
+}
+
+#submitButton:hover {
+    background-color: hotpink;
+}
+
+#submitButton:active {
+    transform: scale(0.95);
+    transition: 0.2s ease;
+}
+
+        #displayedImage {
+            display: none; 
+            margin: 20px auto;
+        }
+
+#displayedImage {
+    max-width: 150px;   
+    height: auto;       
+        }
+
+.music {
+    position: fixed;
+    align-items: center;
+    top: 30px;
+    left: 40px;
+ display: flex;
+gap: 8px;
+cursor: pointer;
+    font-size: 20px;
+    font-family: 'Are You Serious';
+}
+
+.musicicon {
+    font-size: 20px;
+}
+
+    </style>
+
+</head>
+<body>
+
+    <div class="banner">
+  <img src="logo.png" class="logo" alt="logo">
+  <img src="gif.gif" class="gif" alt="gif">
+</div>
+
+<div class="music" onclick="toggleMusic()">
+    <span class="musicicon">🎵</span>
+    <span>sum music</span>
+</div>
+
+<audio id="bgmusic" src="music.mp3"></audio>
+
+<audio id="bgMusic" src="music.mp3"></audio>
+
+    <h1 class="Title">Your Letter, Your Character!</h1>
+
+    <center><p>Type a letter into the box to find your adventure time character!</p></center>
+
+    <input type="text" id="charInput" maxlength="1">
+
+    <button onclick="displayImage()" id="submitButton">gimme my character!</button>
+
+    <img id="displayedImage" src="" alt="Displayed Image">
+
+
+    <script>
+        const images = [
+            "a.webp",
+            "b.webp", //B
+            "c.webp", //C
+            "d.webp", //D
+            "e.webp", //E
+            "f.svg", //F
+            "g.webp", //G
+            "h.webp", //H
+            "i.png", //I
+            "j.png", //J
+            "k.webp", //K
+            "l.webp", //L
+            "m.webp", //M
+            "n.webp", //N
+            "o.webp", //O
+            "p.webp", //P
+            "q.webp", //Q
+            "r.webp", //R
+            "s.webp", //S
+            "t.webp", //T
+            "u.webp", //U
+            "v.webp", //V
+            "w.webp", //W
+            "x.webp", //X
+            "y.webp", //Y
+            "z.webp", //Z
+        ];
+
+        function displayImage() {
+            const input = document.getElementById("charInput").value.toUpperCase();
+            const imgElement = document.getElementById("displayedImage");
+
+            
+            const index = input.charCodeAt(0) - 65; 
+            if (index >= 0 && index < images.length) {
+                imgElement.src = images[index];
+                imgElement.style.display = "block";
+            } else {
+
+                imgElement.src = "alt.gif"
+                imgElement.style.display = "block";
+            }
+        }
+
+        function toggleMusic() {
+    const music = document.getElementById("bgmusic");
+
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+    </script>
+
+</body>
+</html> 
